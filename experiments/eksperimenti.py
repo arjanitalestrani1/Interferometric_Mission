@@ -13,6 +13,7 @@ Rezultatet ruhen ne results/:  <rasti>.csv  dhe  <rasti>.png
 """
 import argparse
 import csv
+import json
 import os
 import time
 import numpy as np
@@ -96,6 +97,19 @@ with open(f"results/{rasti}.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=["algoritmi", "seed", "fitness", "koha_s"])
     w.writeheader()
     w.writerows(rreshtat)
+
+# Ruajtja e zgjidhjes ne formatin e dorezimit te ESA-s
+EMRAT_ESA = {("DRO", 5, 11): "tiny-observatory-in-dro",
+             ("DRO", 40, 21): "large-observatory-in-dro",
+             ("HALO", 40, 21): "large-observatory-in-halo"}
+dorezimi = [{
+    "decisionVector": [float(v) for v in x_best],
+    "problem": EMRAT_ESA.get((args.orbita, args.N, args.grid), rasti),
+    "challenge": "spoc-3-interferometric-mission",
+}]
+with open(f"results/{rasti}_zgjidhja.json", "w") as f:
+    json.dump(dorezimi, f, indent=2)
+print(f"Zgjidhja u ruajt: results/{rasti}_zgjidhja.json")
 
 # Grafiku
 stili = {"GA": ("tab:blue", ":"), "DE": ("tab:orange", ":"),
