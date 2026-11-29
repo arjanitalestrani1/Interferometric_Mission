@@ -59,6 +59,7 @@ rasti = f"{args.orbita}_N{args.N}_grid{args.grid}"
 print(f"Rasti: {rasti}   buxheti: {B} vleresime   seeds: {args.seeds}\n")
 
 rreshtat, historite = [], {}
+zgjidhja_me_e_mire = None   # (fitness, algoritmi, seed, x ne formatin e ESA-s)
 for emri, ekzekuto in algoritmet.items():
     historite[emri] = []
     for s in args.seeds:
@@ -69,6 +70,13 @@ for emri, ekzekuto in algoritmet.items():
         rreshtat.append({"algoritmi": emri, "seed": s, "fitness": best_f, "koha_s": round(koha, 1)})
         historite[emri].append(historia)
 
+        # Zgjidhja ne formatin e ESA-s: variantet + T kerkojne ne hapesiren e transformuar,
+        # prandaj zgjidhja duhet dekoduar para se te ruhet ose dorezohet.
+        x_esa = udp_t.dekodo(best_x) if emri.endswith("+ T") else np.asarray(best_x)
+        f_esa = udp.fitness(x_esa)[0]
+        if zgjidhja_me_e_mire is None or f_esa < zgjidhja_me_e_mire[0]:
+            zgjidhja_me_e_mire = (f_esa, emri, s, x_esa)
+
 # Permbledhja
 # Kufiri teorik: N satelite japin te shumten N*(N-1)+1 pika ne planin uv, qe ka (2*grid-1)^2 qeliza.
 # Per N te vogel (p.sh. N=5) ky eshte optimumi i sakte; per N=40 eshte vetem kufi i siperm.
@@ -78,6 +86,9 @@ print(f"\nKufiri teorik: {kufiri:.5f}")
 for emri in algoritmet:
     vlerat = [r["fitness"] for r in rreshtat if r["algoritmi"] == emri]
     print(f"{emri:7s}  mesatarja {np.mean(vlerat):.5f}   devijimi {np.std(vlerat):.5f}   me i miri {min(vlerat):.5f}")
+
+f_best, emri_best, seed_best, x_best = zgjidhja_me_e_mire
+print(f"\nZgjidhja me e mire: {emri_best}, seed {seed_best}, fitness {f_best:.5f}")
 
 # Ruajtja ne CSV
 os.makedirs("results", exist_ok=True)
