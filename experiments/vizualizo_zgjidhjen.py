@@ -1,6 +1,7 @@
 """
 Vizualizon nje zgjidhje te ruajtur me funksionet e ESA-s:
   1. formacioni i sateliteve ne te 3 matjet dhe hartat e distancave (fill factor)
+  2. imazhi i nebulozes i rindertuar nga formacioni (ne planet XY, XZ, YZ)
 
 Ekzekutimi:
     python -m experiments.vizualizo_zgjidhjen results/DRO_N5_grid11_zgjidhja.json
@@ -49,3 +50,16 @@ plt.gcf().set_size_inches(18, 6)          # me kompakte se madhesia fillestare e
 plt.savefig(f"results/{emri}_formacioni.png", dpi=150, bbox_inches="tight")
 plt.close("all")
 print(f"U ruajt: results/{emri}_formacioni.png")
+
+# 2. Rindertimi i imazhit. Funksioni i ESA-s thirr plt.show() per secilin plan (XY, XZ, YZ);
+#    e zevendesojme perkohesisht qe secila figure te ruhet ne skedar.
+planet = iter(["XY", "XZ", "YZ"])
+
+def ruaj_figuren():
+    plani = next(planet)
+    plt.savefig(f"results/{emri}_rindertimi_{plani}.png", dpi=150, bbox_inches="tight")
+    plt.close("all")
+    print(f"U ruajt: results/{emri}_rindertimi_{plani}.png")
+
+plt.show = ruaj_figuren
+udp.plot_simulated_reconstruction(x, M=M, grid_size=256, image_path="data/nebula.jpg")
