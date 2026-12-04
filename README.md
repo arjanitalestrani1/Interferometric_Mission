@@ -78,3 +78,25 @@ Ruhen ne `results/*_zgjidhja.json` ne formatin e dorezimit te ESA-s.
 ![DRO, 40 satelite](results/DRO_N40_grid21.png)
 
 ![HALO, 40 satelite](results/HALO_N40_grid21.png)
+
+
+
+## Gjetjet kryesore
+- **Zgjidhjet e rastesishme deshtojne.** Me pozicione dhe shpejtesi te rastesishme mbetet te shumten 1 satelit
+  ne rrjete (fitness −0.0068). Shpejtesite e mira jane rreth ±0.02, ndersa kufijte jane ±10.
+- **GA ngec ne rreth 70% te optimumit, DE deshton (5%).** Kryqezimi i GA-se merr mesataren e prinderve
+  dhe pa dashje i afron shpejtesite drejt zeros. DE e ruan shperndarjen, keshtu qe satelitet ikin.
+- **Transformimi dha permiresimin me te madh:** optimumi i sakte ne problemin e lehte ne te gjitha ekzekutimet,
+  4 here me mire ne DRO dhe 11 here me mire ne HALO me 40 satelite.
+- **GA + T eshte me i qendrueshem se DE + T.** Ne HALO devijimi i DE + T eshte rreth 5 here me i madh (0.086 kundrejt 0.018).
+- **Kurbat ende zbresin ne fund te buxhetit**, pra me me shume vleresime rezultatet do te permiresoheshin.
+- **Objektivi:** pershkrimi i sfides perdor `max`, ndersa kodi zyrtar `min` (matja me e keqe). Projekti perdor kodin zyrtar.
+
+![Formacioni](results/DRO_N40_grid21_formacioni.png)
+
+![Rindertimi](results/DRO_N40_grid21_rindertimi_XY.png)
+
+
+
+## Autorja
+Arjanita Lestrani
