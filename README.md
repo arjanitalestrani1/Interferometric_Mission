@@ -28,3 +28,19 @@ experiments/        test_problem.py (zgjidhje te rastesishme), run_ga.py, krahas
 results/            grafiket, tabelat CSV dhe zgjidhjet JSON per secilin problem
 data/               nebula.jpg (imazhi per rindertimin)
 ```
+
+
+## Ekzekutimi
+```
+python -m experiments.test_problem      # vlereson zgjidhje te rastesishme dhe mat kohen
+python -m experiments.krahaso           # GA dhe DE, me dhe pa transformim, ne problemin e lehte
+
+# Eksperimenti i plote: 4 variante x 3 seed-e, 20 000 vleresime secili
+python -m experiments.eksperimenti --orbita DRO  --N 5  --grid 11
+python -m experiments.eksperimenti --orbita DRO  --N 40 --grid 21
+python -m experiments.eksperimenti --orbita HALO --N 40 --grid 21
+
+# Kontrolli dhe vizualizimi i zgjidhjes me te mire
+python -m experiments.kontrollo_zgjidhjen results/DRO_N40_grid21_zgjidhja.json
+python -m experiments.vizualizo_zgjidhjen results/DRO_N40_grid21_zgjidhja.json
+```
