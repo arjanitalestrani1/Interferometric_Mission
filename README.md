@@ -16,3 +16,15 @@ conda activate grail
 ## Burimet
 Kodi i vleresimit (`src/evaluation/spoc_esa.py`) dhe imazhi testues jane te ESA Advanced Concepts Team
 (SpOC 3, GECCO 2024), nen licencen Mozilla Public License 2.0.
+
+
+## Struktura
+```
+src/evaluation/     spoc_esa.py (kodi zyrtar i vleresimit te ESA-s)
+src/optimization/   ga.py (algoritmi gjenetik), de.py (Differential Evolution, jDE),
+                    transformimi.py (transformimi i hapesires se kerkimit)
+experiments/        test_problem.py (zgjidhje te rastesishme), run_ga.py, krahaso.py (GA kundrejt DE),
+                    eksperimenti.py (eksperimenti i plote), kontrollo_zgjidhjen.py, vizualizo_zgjidhjen.py
+results/            grafiket, tabelat CSV dhe zgjidhjet JSON per secilin problem
+data/               nebula.jpg (imazhi per rindertimin)
+```
