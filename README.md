@@ -44,3 +44,17 @@ python -m experiments.eksperimenti --orbita HALO --N 40 --grid 21
 python -m experiments.kontrollo_zgjidhjen results/DRO_N40_grid21_zgjidhja.json
 python -m experiments.vizualizo_zgjidhjen results/DRO_N40_grid21_zgjidhja.json
 ```
+
+
+
+## Transformimi
+Levizja relative e sateliteve eshte lineare: pozicioni pas nje periode eshte `r1 = A1·p + B1·v`,
+ku `A1` dhe `B1` vijne nga matrica e kalimit te gjendjes qe llogarit ESA me heyoka.
+Ne vend te shpejtesise `v`, algoritmi kerkon pozicionin pas nje periode `q1 ∈ [−1, 1]`, dhe shpejtesia llogaritet:
+
+```
+v = B1⁻¹ · (1.23 · q1 − A1 · p)
+```
+
+Keshtu satelitet jane gjithmone brenda rrjetes ne dy matjet e para. Zgjidhja kthehet ne formatin e ESA-s
+para cdo vleresimi, pra fitness-i llogaritet gjithmone me kodin zyrtar.
