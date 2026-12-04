@@ -58,3 +58,23 @@ v = B1⁻¹ · (1.23 · q1 − A1 · p)
 
 Keshtu satelitet jane gjithmone brenda rrjetes ne dy matjet e para. Zgjidhja kthehet ne formatin e ESA-s
 para cdo vleresimi, pra fitness-i llogaritet gjithmone me kodin zyrtar.
+
+
+
+## Rezultatet
+Mesatarja e 3 seed-eve, 20 000 vleresime per ekzekutim (vlera me e ulet eshte me e mire). "+ T" = me transformim.
+
+| Problemi | Satelite | GA | DE | GA + T | DE + T |
+|---|---|---|---|---|---|
+| DRO, grid 11 | 5 | −0.101 | −0.007 | **−0.143** | **−0.143** |
+| DRO, grid 21 | 40 | −0.181 | −0.010 | **−0.785** | −0.735 |
+| HALO, grid 21 | 40 | −0.059 | −0.002 | **−0.690** | −0.421 |
+
+Zgjidhjet me te mira: **−0.14286** (optimumi teorik), **−0.80726** dhe **−0.70970**, te gjitha me GA + T.
+Ruhen ne `results/*_zgjidhja.json` ne formatin e dorezimit te ESA-s.
+
+![Problemi i lehte](results/krahasimi.png)
+
+![DRO, 40 satelite](results/DRO_N40_grid21.png)
+
+![HALO, 40 satelite](results/HALO_N40_grid21.png)
